@@ -1,11 +1,11 @@
-// The site logo redrawn as an SVG, so the gear can turn while the planet stays still.
+// The site logo redrawn as an SVG, so it stays sharp at any size.
 const TEETH = 16;
 
 const tooth = "M-27 -172 L-17 -207 L17 -207 L27 -172 Z";
 
 const Gear = ({ className }) => (
   <svg viewBox="-215 -215 430 430" className={className} aria-hidden="true">
-    <g className="gear-teeth" fill="#06222e">
+    <g fill="#06222e">
       {Array.from({ length: TEETH }, (_, i) => (
         <path key={i} d={tooth} transform={`rotate(${(i * 360) / TEETH})`} />
       ))}

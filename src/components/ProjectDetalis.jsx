@@ -74,29 +74,16 @@ const ProjectDetails = () => {
         </div>
       </header>
 
-      <div className="wrap py-12 md:py-16">
-        <div className={videos.length ? "grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16" : ""}>
-          <HtmlRenderer body={body} />
-          {videos.length > 0 && (
-            <div className={`space-y-5 self-start ${videos.length === 1 ? "lg:sticky lg:top-24" : ""}`}>
-              {videos.map((url, i) => (
-                <iframe
-                  key={url}
-                  className="aspect-video w-full rounded-xl bg-panel"
-                  src={url.replace("watch?v=", "embed/")}
-                  title={`${title} video ${i + 1}`}
-                  loading="lazy"
-                  allowFullScreen
-                />
-              ))}
+      <div className="wrap py-10 md:py-16">
+        {videos.length + images.length > 0 ? (
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-14">
+            <div className="self-start lg:sticky lg:top-24 lg:order-last">
+              <Gallery videos={videos} images={images} name={title} />
             </div>
-          )}
-        </div>
-        {images.length > 0 && (
-          <section className="mt-14">
-            <h2 className="text-3xl">Gallery</h2>
-            <Gallery images={images} name={title} />
-          </section>
+            <HtmlRenderer body={body} />
+          </div>
+        ) : (
+          <HtmlRenderer body={body} />
         )}
       </div>
     </article>

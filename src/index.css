@@ -115,26 +115,13 @@
   overflow-x: auto;
 }
 
-/* Hero gear */
-.gear-teeth {
-  transform-origin: 0 0;
-  animation: gear-turn 120s linear infinite;
-}
-@keyframes gear-turn {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .gear-teeth {
-    animation: none;
-  }
   * {
     transition: none !important;
   }
 }
 
-dialog::backdrop {
-  background: rgb(3 15 21 / 0.92);
+/* No page scrolling behind the full-window image. */
+html:has(dialog[open]) {
+  overflow: hidden;
 }
