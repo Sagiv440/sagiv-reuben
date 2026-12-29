@@ -1,158 +1,85 @@
-import React, { useEffect, useMemo, useState } from "react";
-import {
-  VerticalTimeline,
-  VerticalTimelineElement,
-} from "react-vertical-timeline-component";
-import { AnimatePresence, motion } from "framer-motion";
-
-import "react-vertical-timeline-component/style.min.css";
-
-import { styles } from "../styles";
-
-import { SectionWrapper } from "../hoc";
-import { textVariant } from "../utils/motion";
-import Loading from "./canvas/loading";
-import LImage from "./canvas/Image";
-import SearchBarTimeline from "./canvas/SearchBarTimeline";
-import { SEARCH_TEMP_TIMELINE, TIMELINE_FILE_URL, WEB_LOGO } from "../constants";
-import expLocal from "../constants/Experiance.json"
+import { useState } from "react";
+import { ChevronDown } from "lucide-react";
+import { useTimeline } from "../utils/useCatalog";
+import Cover from "./Cover";
 import HtmlRenderer from "./canvas/htmlReader";
-import { useSearch } from "../utils/SearchContext";
 
-const ExperienceCard = ({ experience, index, expanded, setExpanded }) => (
-  <VerticalTimelineElement
-    contentStyle={{
-      background: "#242424ff",
-      color: "#b1b1b1ff",
-    }}
-    contentArrowStyle={{ borderRight: "7px solid #696969ff" }}
-    date={experience.date}
-    iconStyle={{ background: experience.metadata.iconBg }}
-    icon={
-      <div className="flex justify-center items-center w-full h-full">
-        <LImage src={experience.metadata.icon} alt={experience.organization} className={"w-[80%] h-[80%] object-contain rounded-full"} hide_text={true} />
+// The catalog spells this type "Profesional". Accept either spelling.
+const typeLabel = (type) => (type === "Profesional" ? "Professional" : type);
 
-      </div>
-    }
-  >
-    <div
-      onClick={() => setExpanded(index)}
-    >
-      <div>
-        <h3 className="text-white text-[24px] font-bold">{experience.title}</h3>
-        <p className="text-secondary text-[16px] font-semibold" style={{ margin: 0 }}>
-          {experience.organization}
-        </p>
-      </div>
-      <div
-        className="text-white-100 text-[14px] tracking-wider"
-      >
-        {experience.description}
-      </div>
-      <AnimatePresence>
-        {expanded === index && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.35, ease: "easeInOut" }}
-            className="mt-4 p-3 rounded-lg overflow-hidden"
+const Entry = ({ entry }) => {
+  const links = entry.details?.likes?.filter((l) => l.name && l.url) || [];
+  return (
+    <li className="border-t border-line last:border-b">
+      <details className="group">
+        <summary className="grid cursor-pointer list-none grid-cols-[48px_1fr_24px] gap-x-4 py-6 md:grid-cols-[200px_56px_1fr_24px] md:gap-x-6 [&::-webkit-details-marker]:hidden">
+          <span className="col-start-2 text-muted md:col-start-1 md:row-start-1 md:pt-1">{entry.date}</span>
+          <span
+            className="col-start-1 row-span-2 row-start-1 h-12 w-12 overflow-hidden rounded-lg md:col-start-2 md:row-span-1 md:h-14 md:w-14"
+            style={{ background: entry.metadata?.iconBg }}
           >
-            {/* Delayed text animation */}
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ delay: 0.35, duration: 0.2 }}
-              className="text-white text-sm mb-3"
-            >
-              <p className="text-lg leading-relaxed mb-10">
-                <HtmlRenderer body={experience.details?.body} />
-              </p>
-              {/*<ul className="mt-5 list-disc ml-5 space-y-2">
-                {experience.points.map((point, index) => (
-                  <li
-                    key={`experience-point-${index}`}
-                    className="text-white-100 text-[14px] pl-1 tracking-wider"
-                  >
-                    {point}
-                  </li>
-                ))}
-              </ul>*/}
+            <Cover src={entry.metadata?.icon} className="h-full w-full !bg-transparent !object-contain p-1" />
+          </span>
+          <span className="col-start-2 md:col-start-3">
+            <h3 className="text-xl underline-offset-4 group-hover:underline sm:text-2xl">{entry.title}</h3>
+            <span className="block font-medium text-link">{entry.organization}</span>
+            <span className="mt-1 block max-w-[64ch] text-muted">{entry.description}</span>
+          </span>
+          <ChevronDown
+            aria-hidden="true"
+            className="col-start-3 row-start-1 transition-transform group-open:rotate-180 md:col-start-4 md:mt-1"
+          />
+        </summary>
+        <div className="pb-8 md:pl-[304px]">
+          <HtmlRenderer body={entry.details?.body} />
+          {links.map((link) => (
+            <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer" className="btn-quiet mt-4">
+              {link.name}
+            </a>
+          ))}
+        </div>
+      </details>
+    </li>
+  );
+};
 
-            </motion.p>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
-  </VerticalTimelineElement>
-
-);
-
-const Experience = () => {
-  const [loading, setLoading] = useState(true);
-  const [expanded, setExpanded] = useState(null);
-  const [experiences, setExperiences] = useState([]);
-  const [search, setSearch] = useState({ ...SEARCH_TEMP_TIMELINE, title: "", type: "", profession: "" });
-
-  const filteredTimeline = useMemo(() => {
-    return experiences.filter((event) => {
-
-      // Filter by name
-      const matchesName =
-        event.title?.toLowerCase().includes(search.title.toLowerCase());
-
-      // Filter by profession
-      const matchesProfession =
-        search.profession.trim() === "" ||
-        event.profession?.toLowerCase().includes(search.profession.toLowerCase());
-
-      // Filter by category
-      const matchesCategory =
-        search.type.trim() === "" ||
-        event.type?.toLowerCase().includes(search.type.toLowerCase());
-
-      return matchesName && matchesProfession && matchesCategory;
-    });
-  }, [experiences, search.title, search.profession, search.type]);
-
-  const toggleExpand = (index) => {
-    setExpanded(expanded === index ? null : index);
-  };
-
-  useEffect(() => {
-    const getExperiences = async () => {
-      const res = await fetch(TIMELINE_FILE_URL)
-      const data = await res.json()
-      setExperiences(data);
-
-      /*const imageUrls = data.map(x => x.icon);
-      await Promise.all(imageUrls.map(url => loadImage(url)))*/
-
-      setLoading(false);
-    }
-    getExperiences();
-  });
+export const Timeline = () => {
+  const entries = useTimeline();
+  const [type, setType] = useState("");
+  const types = [...new Set((entries || []).map((e) => e.type).filter(Boolean))];
 
   return (
     <>
-      <motion.div variants={textVariant()}>
-        <p className={`${styles.sectionSubText} text-center`}>
-          What I have done so far
-        </p>
-        <h2 className={`${styles.sectionHeadText} text-center`}>My Time Line</h2>
-      </motion.div>
-      <SearchBarTimeline search={search} setSearch={setSearch} timeline={experiences} />
-      <div className="mt-20 flex flex-col">
-        {loading && <Loading />}
-        {!loading && <VerticalTimeline>
-          {filteredTimeline.map((experience, index) => (
-            <ExperienceCard key={`experience-${index}`} experience={experience} index={index} expanded={expanded} setExpanded={toggleExpand} />
+      <div className="mt-6 flex min-h-[44px] flex-wrap gap-2" role="group" aria-label="Filter the timeline">
+        {entries &&
+          ["", ...types].map((t) => (
+            <button
+              key={t}
+              type="button"
+              aria-pressed={type === t}
+              onClick={() => setType(t)}
+              className={type === t ? "btn-solid" : "btn-quiet"}
+            >
+              {t ? typeLabel(t) : "All"}
+            </button>
           ))}
-        </VerticalTimeline>}
       </div>
+      <ul className="mt-8 min-h-[50vh]">
+        {(entries || [])
+          .filter((e) => !type || e.type === type)
+          .map((e) => (
+            <Entry key={`${e.title}-${e.date}`} entry={e} />
+          ))}
+      </ul>
     </>
-  )
+  );
 };
 
-export default SectionWrapper(Experience, "experience");
+const Experience = () => (
+  <section className="wrap py-12 md:py-20">
+    <h1 className="title">Timeline</h1>
+    <Timeline />
+  </section>
+);
+
+export default Experience;

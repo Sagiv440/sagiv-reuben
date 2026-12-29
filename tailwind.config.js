@@ -1,25 +1,24 @@
+// Colours are CSS variables so light and dark mode share the same class names.
+// Change the values in src/index.css.
 module.exports = {
-  content: ['./src/**/*.{js,jsx}'],
-  mode: 'jit',
+  content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
       colors: {
-        primary: '#04090f',
-        secondary: '#36b9dc',
-        border: '#414141ff',
-        tertiary: '#000002',
-        'black-100': '#100d25',
-        'black-200': '#090325',
-        'white-100': '#F5EFE7',
+        paper: 'var(--paper)',
+        panel: 'var(--panel)',
+        line: 'var(--line)',
+        ink: 'var(--ink)',
+        muted: 'var(--muted)',
+        link: 'var(--link)',
+        brand: '#36b9dc',
+        deep: '#06222e',
       },
-      boxShadow: {
-        card: '0 35px 120px -15px #322F4E',
+      fontFamily: {
+        sans: ['Rubik', 'system-ui', 'sans-serif'],
       },
       screens: {
         xs: '450px',
-      },
-      backgroundImage: {
-        'hero-pattern': `url(/public/city.png)`,
       },
     },
   },

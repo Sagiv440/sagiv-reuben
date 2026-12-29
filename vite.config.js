@@ -3,5 +3,6 @@ import react from "@vitejs/plugin-react";
 
 export default defineConfig({
   plugins: [react()],
-  base:"/sagiv-reuben/"
+  // Relative paths work both on a custom domain and on github.io/sagiv-reuben/
+  base: "./"
 });

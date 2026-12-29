@@ -1,207 +1,106 @@
-import React, { useEffect, useState } from "react";
-import { useParams, Link } from "react-router-dom";
-import projectsData from "../constants/Projects.json"; // adjust path if needed
-import Loading from "./canvas/loading";
-import LImage from "./canvas/Image";
+import { Link, useParams } from "react-router-dom";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { splitName, useProjects } from "../utils/useCatalog";
+import Cover from "./Cover";
+import Gallery from "./Gallery";
 import HtmlRenderer from "./canvas/htmlReader";
-import { PROJECTS_FILE_URL } from "../constants";
-
-const useWindowSize = () => {
-    const [size, setSize] = useState({
-        width: window.innerWidth,
-        height: window.innerHeight,
-    });
-
-    useEffect(() => {
-        const handleResize = () => {
-            setSize({
-                width: window.innerWidth,
-                height: window.innerHeight,
-            });
-        };
-
-        window.addEventListener("resize", handleResize);
-
-        return () => window.removeEventListener("resize", handleResize);
-    }, []);
-
-    return size;
-};
 
 const ProjectDetails = () => {
-    const { projectId } = useParams();
-    const [loading, setLoading] = useState(true);
-    const [project, setProject] = useState({});
+  const { projectId } = useParams();
+  const projects = useProjects();
 
-    const { width, height } = useWindowSize();
+  if (!projects) return <div className="min-h-screen" />;
 
-    useEffect(() => {
-        const getProjects = async () => {
-            const res = await fetch(
-                PROJECTS_FILE_URL
-            );
-            const data = await res.json();
-            const d = data.find(p => p.id === projectId);
-            setProject(d);
-            setLoading(false);
-            window.scrollTo(0, 0);
-        };
-
-        getProjects();
-    }, []);
-
-
-
-
-    if (!project) {
-        return (
-            <div className="text-center text-white p-10">
-                <h2 className="text-2xl font-bold">Project Not Found</h2>
-                <Link to="/#/projects" className="underline text-secondary">
-                    ← Back to Projects
-                </Link>
-            </div>
-        );
-    }
-
+  const project = projects.find((p) => p.id === projectId);
+  if (!project) {
     return (
-        <>
-            {loading && <Loading />}
-            {!loading &&
-                <div className="max-w-8xl mx-auto px-6 py-10 text-white">
-                    {/* BACK BUTTON */}
-                    <a
-                        href="#/projects"
-                        className="inline-block mb-8 text-secondary hover:text-white underline text-lg transition-colors"
-                    >
-                        ← Back to Projects
-                    </a>
-                    <div className="max-w-8xl mx-auto p-10 text-white bg-tertiary rounded-xl border border-border overflow-hidden">
-
-
-
-                        {/* CONTENT WRAPPER */}
-                        <div className="flex flex-col md:flex-row gap-10">
-
-                            {/* MOBILE TOP IMAGE */}
-                            <div className="md:hidden mb-6">
-                                <LImage
-                                    src={project.image}
-                                    alt={project.name}
-                                    className="w-full rounded-xl shadow-lg"
-                                />
-                            </div>
-
-                            {/* LEFT COLUMN – TEXT + TAGS + LINKS */}
-                            <div className="md:w-1/2 flex flex-col justify-between">
-
-                                <div>
-                                    {/* Title */}
-                                    <h1 className="text-4xl font-bold mb-6">{project.name}</h1>
-                                    {/* Description */}
-                                    <p className="text-lg leading-relaxed mb-10">
-                                        <HtmlRenderer body={project.details?.body} />
-                                    </p>
-                                </div>
-
-                                {/* BOTTOM SECTION (Tags + Links) */}
-                                <div className="mt-auto">
-
-                                    {/* Tags */}
-                                    <div className="flex flex-wrap gap-3 mb-6">
-                                        {project.tags.map((tag) => (
-                                            <span
-                                                key={tag.name}
-                                                className={`${tag.color} text-sm font-medium bg-white/5 px-3 py-1 rounded-lg`}
-                                            >
-                                                #{tag.name}
-                                            </span>
-                                        ))}
-                                    </div>
-
-                                    {/* External Links */}
-                                    {project.details?.likes?.length > 0 && (
-                                        <div className="mb-4">
-                                            <h2 className="text-xl font-semibold mb-2">Useful Links</h2>
-                                            <ul className="list-disc ml-6 space-y-2">
-                                                {project.details.likes.map((link, i) => (
-                                                    <li key={i}>
-                                                        <a
-                                                            href={link.url}
-                                                            className="text-secondary underline"
-                                                            target="_blank"
-                                                            rel="noopener noreferrer"
-                                                        >
-                                                            {link.name} →
-                                                        </a>
-                                                    </li>
-                                                ))}
-                                            </ul>
-                                        </div>
-                                    )}
-
-                                </div>
-                            </div>
-                            {/* IMAGE LEFT */}
-                            <div className="md:w-1/2">
-
-                                {/* Main image */}
-                                <div className="hidden md:block">
-                                    <LImage
-                                        src={project.image}
-                                        alt={project.name}
-                                        className="w-full rounded-xl mb-10 shadow-lg"
-                                    />
-                                </div>
-                                <div className="max-w-6xl mx-auto p-10 text-white">
-                                    {/* Videos */}
-                                    {project.details?.videos && project.details.videos.length > 0 && (
-                                        <div className="mb-12">
-                                            <h2 className="text-2xl font-semibold mb-4">Videos</h2>
-
-                                            <div className="flex flex-col gap-6">
-                                                {project.details.videos.map((url, i) => (
-                                                    <div key={i} className="rounded-xl overflow-hidden">
-                                                        <iframe
-                                                            className="w-full h-72 rounded-xl"
-                                                            src={url.replace("watch?v=", "embed/")}
-                                                            title={`video-${i}`}
-                                                            allowFullScreen
-                                                        ></iframe>
-                                                    </div>
-                                                ))}
-                                            </div>
-                                        </div>
-                                    )}
-
-                                    {/* Images Gallery */}
-                                    {project.details?.images && project.details.images.length > 0 && (
-                                        <div className="mb-16">
-                                            <h2 className="text-2xl font-semibold mb-4">Gallery</h2>
-
-                                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                                                {project.details.images.map((img, i) => (
-                                                    <a
-
-                                                        href={img}>
-                                                        <LImage
-                                                            key={i}
-                                                            src={img}
-                                                            alt={`${project.name}-image-${i}`}
-                                                            className="w-full h-60 object-cover rounded-xl shadow-md"
-                                                        />
-                                                    </a>
-                                                ))}
-                                            </div>
-                                        </div>
-                                    )}
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>}
-        </>
+      <section className="wrap py-20">
+        <h1 className="title">Project not found</h1>
+        <Link to="/projects" className="btn-solid mt-6">
+          See all projects
+        </Link>
+      </section>
     );
+  }
+
+  const { title, event } = splitName(project.name);
+  const { body, videos = [], images = [], likes = [] } = project.details || {};
+  const links = likes.filter((l) => l.name && l.url);
+
+  return (
+    <article key={project.id}>
+      <header className="bg-panel">
+        <div className="wrap grid gap-8 py-8 md:py-12 lg:grid-cols-[5fr_7fr] lg:items-center lg:gap-14">
+          <div>
+            <Link
+              to="/projects"
+              className="inline-flex min-h-[44px] items-center gap-2 font-medium text-link underline-offset-4 hover:underline"
+            >
+              <ArrowLeft size={20} aria-hidden="true" /> All projects
+            </Link>
+            <h1 className="title mt-4 break-words">{title}</h1>
+            {event && <p className="mt-2 text-xl text-link">{event}</p>}
+            <dl className="mt-6 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1">
+              <dt className="text-muted">Category</dt>
+              <dd>
+                <Link
+                  to={`/projects?category=${encodeURIComponent(project.category)}`}
+                  className="underline underline-offset-4"
+                >
+                  {project.category}
+                </Link>
+              </dd>
+              <dt className="text-muted">Made with</dt>
+              <dd>{project.tags?.map((t) => t.name).join(", ")}</dd>
+            </dl>
+            {links.length > 0 && (
+              <ul className="mt-6 flex flex-wrap gap-2">
+                {links.map((link, i) => (
+                  <li key={link.url}>
+                    <a
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={i === 0 ? "btn-solid" : "btn bg-paper text-ink hover:bg-line"}
+                    >
+                      {link.name} <ArrowUpRight size={18} aria-hidden="true" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+          <Cover src={project.image} alt={title} eager className="aspect-[16/9] w-full rounded-xl" />
+        </div>
+      </header>
+
+      <div className="wrap py-12 md:py-16">
+        <div className={videos.length ? "grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16" : ""}>
+          <HtmlRenderer body={body} />
+          {videos.length > 0 && (
+            <div className={`space-y-5 self-start ${videos.length === 1 ? "lg:sticky lg:top-24" : ""}`}>
+              {videos.map((url, i) => (
+                <iframe
+                  key={url}
+                  className="aspect-video w-full rounded-xl bg-panel"
+                  src={url.replace("watch?v=", "embed/")}
+                  title={`${title} video ${i + 1}`}
+                  loading="lazy"
+                  allowFullScreen
+                />
+              ))}
+            </div>
+          )}
+        </div>
+        {images.length > 0 && (
+          <section className="mt-14">
+            <h2 className="text-3xl">Gallery</h2>
+            <Gallery images={images} name={title} />
+          </section>
+        )}
+      </div>
+    </article>
+  );
 };
 
 export default ProjectDetails;
