@@ -239,7 +239,7 @@
   },
   {
     "highlight": true,
-    "category": "Fullstack",
+    "category": "Game Development",
     "id": "sowrd-of-desteny",
     "name": "Swords of Eternity",
     "description": "A multiplayer fantasy RPG, Hebrew first. It began as a PHP browser game and is now being rebuilt as a mobile app in Godot, with its own game server.",
