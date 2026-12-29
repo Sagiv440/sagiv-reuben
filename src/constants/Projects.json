@@ -32,8 +32,10 @@
       "images": [
         "https://raw.githubusercontent.com/Sagiv440/sagiv-reuben/master/src/assets/projects/FishSeason/samurai-level.jpg",
         "https://raw.githubusercontent.com/Sagiv440/sagiv-reuben/master/src/assets/projects/FishSeason/fish-market.jpg",
-        "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3602600/b73238e5bc311cb6ca5aa065da485c0796eab5f0/ss_b73238e5bc311cb6ca5aa065da485c0796eab5f0.1920x1080.jpg?t=1750506186",
-        "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3602600/9e74cf748357ab6ec1fc5cf6cf43f3c893c19121/ss_9e74cf748357ab6ec1fc5cf6cf43f3c893c19121.1920x1080.jpg?t=1750506186"
+        "https://raw.githubusercontent.com/Sagiv440/sagiv-reuben/master/src/assets/projects/FishSeason/pirate-island.jpg",
+        "https://raw.githubusercontent.com/Sagiv440/sagiv-reuben/master/src/assets/projects/FishSeason/samurai-island.jpg",
+        "https://raw.githubusercontent.com/Sagiv440/sagiv-reuben/master/src/assets/projects/FishSeason/steampunk-island.jpg",
+        "https://raw.githubusercontent.com/Sagiv440/sagiv-reuben/master/src/assets/projects/FishSeason/navy-island.jpg"
       ],
       "likes": [
         {
@@ -238,7 +240,7 @@
   {
     "highlight": true,
     "category": "Fullstack",
-    "id": "sowrd-of-desteny",
+    "id": "sowrd-of-eternity",
     "name": "Swords of Eternity",
     "description": "A multiplayer fantasy RPG, Hebrew first. It began as a PHP browser game and is now being rebuilt as a mobile app in Godot, with its own game server.",
     "tags": [
@@ -282,12 +284,13 @@
       "images": [
         "https://raw.githubusercontent.com/Sagiv440/sagiv-reuben/master/src/assets/projects/swordsOfEternity/city.jpg",
         "https://raw.githubusercontent.com/Sagiv440/sagiv-reuben/master/src/assets/projects/swordsOfEternity/castle-battle.jpg",
-        "https://raw.githubusercontent.com/Sagiv440/sagiv-reuben/master/src/assets/projects/swordsOfEternity/tavern.jpg",
-        "https://raw.githubusercontent.com/Sagiv440/sagiv-reuben/master/src/assets/projects/swordsOfEternity/casino.jpg",
-        "https://media.githubusercontent.com/media/Sagiv440/sagiv-reuben/master/src/assets/projects/sowrdOfDesteny/Screenshot%20from%202026-04-06%2023-54-18.png",
-        "https://media.githubusercontent.com/media/Sagiv440/sagiv-reuben/master/src/assets/projects/sowrdOfDesteny/Screenshot%20from%202026-04-06%2023-55-13.png",
-        "https://media.githubusercontent.com/media/Sagiv440/sagiv-reuben/master/src/assets/projects/sowrdOfDesteny/Screenshot%20from%202026-04-06%2023-54-43.png",
-        "https://media.githubusercontent.com/media/Sagiv440/sagiv-reuben/master/src/assets/projects/sowrdOfDesteny/Screenshot%20from%202026-04-06%2023-55-23.png"
+        "https://raw.githubusercontent.com/Sagiv440/sagiv-reuben/master/src/assets/projects/swordsOfEternity/raid-map.jpg",
+        "https://raw.githubusercontent.com/Sagiv440/sagiv-reuben/master/src/assets/projects/swordsOfEternity/raid-chest.jpg",
+        "https://raw.githubusercontent.com/Sagiv440/sagiv-reuben/master/src/assets/projects/swordsOfEternity/player-market.jpg",
+        "https://raw.githubusercontent.com/Sagiv440/sagiv-reuben/master/src/assets/projects/swordsOfEternity/woodcutting.jpg",
+        "https://raw.githubusercontent.com/Sagiv440/sagiv-reuben/master/src/assets/projects/swordsOfEternity/mining.jpg",
+        "https://raw.githubusercontent.com/Sagiv440/sagiv-reuben/master/src/assets/projects/swordsOfEternity/fishing.jpg",
+        "https://raw.githubusercontent.com/Sagiv440/sagiv-reuben/master/src/assets/projects/swordsOfEternity/tavern.jpg"
       ],
       "likes": [
         {
